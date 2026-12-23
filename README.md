@@ -44,6 +44,14 @@ This pretend robot checks the air every 10 seconds, so you can see the alert and
 
 The GP2Y1010 sensor output can exceed 3.3 V. Use an appropriate voltage divider before connecting it to an ESP32 ADC pin. Test motor direction with the wheels raised before letting the robot move freely.
 
+## iPhone app
+
+The native SwiftUI app is in `ios/`. It uses the same FastAPI dashboard endpoints and stores the dashboard password in iOS Keychain. GitHub Actions builds an unsigned iOS Simulator app on a macOS runner whenever changes are pushed to `main`.
+
+To download the simulator build, open the repository's **Actions** tab, select the latest **iOS Simulator Build** run, and download the `DustHunter-iOS-simulator` artifact. This artifact runs in an iOS simulator; installing on a physical iPhone requires signing with an Apple Developer account.
+
+For local development on a Mac, install XcodeGen (`brew install xcodegen`), run `cd ios` and `xcodegen generate`, then open `DustHunter.xcodeproj` in Xcode. Select an iPhone simulator and run the `DustHunter` scheme. Enter the API server URL and dashboard credentials. For local robot control, the iPhone and server must share Wi-Fi; iOS asks permission for local network access.
+
 ## Folders (MVC)
 
 | Part | Folder | Work |
