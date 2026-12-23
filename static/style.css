@@ -1,0 +1,346 @@
+/* ---------- color palette ---------- */
+:root {
+    --ink: #1d3441;       /* text */
+    --fog: #dfe9e7;       /* page background */
+    --white: #ffffff;     /* panels */
+    --pine: #1f5c57;      /* buttons */
+    --dust: #f2b632;      /* dust yellow */
+    --brick: #b93526;     /* stop and alert */
+    --grey: #4f636d;      /* small text */
+
+    /* air quality colors */
+    --good: #b5dfc8;
+    --moderate: #f8dd8f;
+    --poor: #f5b685;
+    --very-poor: #f0a096;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    background: var(--fog);
+    color: var(--ink);
+    font-family: "Trebuchet MS", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+h1 {
+    font-size: 26px;
+}
+
+h2 {
+    font-size: 17px;
+}
+
+.small {
+    color: var(--grey);
+    font-size: 14px;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+button {
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+
+/* ---------- header ---------- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.connection {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--brick);
+}
+
+.connection::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: var(--brick);
+}
+
+.connection.online {
+    color: var(--pine);
+}
+
+.connection.online::before {
+    background: #2e9b6b;
+}
+
+/* ---------- alert ---------- */
+.alert {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--brick);
+    color: white;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+}
+
+.alert button {
+    background: white;
+    color: var(--brick);
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+/* ---------- page layout ---------- */
+main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.panel {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 16px;
+}
+
+/* ---------- air quality ---------- */
+.air {
+    display: flex;
+    background: var(--white);
+    border-radius: 22px;
+    overflow: hidden;
+    transition: background 0.5s;
+}
+
+.air.good { background: var(--good); }
+.air.moderate { background: var(--moderate); }
+.air.poor { background: var(--poor); }
+.air.very-poor { background: var(--very-poor); }
+
+.air-text {
+    width: 54%;
+    padding: 20px 0 20px 18px;
+}
+
+.air-text .small {
+    color: var(--ink);
+}
+
+.level {
+    font-size: 31px;
+    font-weight: bold;
+    line-height: 1.1;
+    margin: 14px 0 12px;
+}
+
+#dust {
+    font-size: 22px;
+}
+
+.room {
+    position: relative;
+    width: 46%;
+    min-height: 200px;
+    background: var(--ink);
+    border-radius: 22px 0 0 22px;
+    overflow: hidden;
+}
+
+.speck {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--dust);
+}
+
+#robotPicture {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 76px;
+    height: 76px;
+    margin: -38px 0 0 -38px;
+    z-index: 1;
+}
+
+/* the picture moves only while the real robot is working */
+.scanning #robotPicture {
+    animation: turn 3s linear infinite;
+}
+
+.cleaning #robotPicture,
+.going_home #robotPicture {
+    animation: drive 2s ease-in-out infinite alternate;
+}
+
+@keyframes turn {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes drive {
+    from { transform: translateY(45px); }
+    to { transform: translateY(-45px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #robotPicture { animation: none !important; }
+}
+
+/* ---------- buttons ---------- */
+.buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.buttons button {
+    color: white;
+    min-height: 58px;
+    padding: 6px;
+    border-radius: 10px;
+}
+
+.command {
+    background: var(--pine);
+}
+
+.command:hover {
+    background: #174844;
+}
+
+.command:disabled {
+    background: #c3d0ce;
+    color: #51646a;
+    cursor: not-allowed;
+}
+
+.buttons .stop {
+    grid-column: 1 / 4;
+    background: var(--brick);
+    font-size: 22px;
+    min-height: 66px;
+}
+
+.buttons .stop:hover {
+    background: #982a1d;
+}
+
+.message {
+    min-height: 22px;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* ---------- settings ---------- */
+.switch {
+    appearance: none;
+    position: relative;
+    width: 56px;
+    height: 32px;
+    border-radius: 16px;
+    background: #8a9ba1;
+    cursor: pointer;
+}
+
+.switch::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: white;
+    transition: left 0.15s;
+}
+
+.switch:checked {
+    background: var(--pine);
+}
+
+.switch:checked::after {
+    left: 28px;
+}
+
+.threshold-row {
+    margin-top: 16px;
+}
+
+#thresholdValue {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#threshold {
+    width: 100%;
+    height: 34px;
+    accent-color: var(--pine);
+    cursor: pointer;
+}
+
+/* ---------- graph ---------- */
+.graph {
+    margin-top: 10px;
+    min-height: 200px;
+}
+
+.graph svg {
+    display: block;
+    width: 100%;
+}
+
+.graph text {
+    font-size: 12px;
+    fill: var(--grey);
+}
+
+.graph .empty {
+    padding-top: 80px;
+    text-align: center;
+    color: var(--grey);
+}
+
+/* ---------- laptop screen ---------- */
+@media (min-width: 800px) {
+    body { padding: 28px; }
+    main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .room { min-height: 240px; }
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dust Hunter</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Dust Hunter</h1>
+    <p id="connection" class="connection">Connecting...</p>
+</header>
+
+<div id="alertBox" class="alert" role="alert" hidden>
+    <p id="alertText"></p>
+    <button id="dismissButton">Dismiss</button>
+</div>
+
+<main>
+    <div class="column">
+
+        <!-- air quality. one yellow speck = one point of dust -->
+        <section id="air" class="air">
+            <div class="air-text">
+                <h2>Air quality</h2>
+                <p id="level" class="level">No reading</p>
+                <p>Dust index <b id="dust">--</b> of 100</p>
+                <p id="readingTime" class="small">Press START SCAN to take one</p>
+            </div>
+            <div id="room" class="room" aria-hidden="true">
+                <svg id="robotPicture" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="46" fill="#1d3441"/>
+                    <circle cx="50" cy="50" r="38" fill="#ffffff"/>
+                    <path d="M18 30 A38 38 0 0 1 82 30 Z" fill="#1f5c57"/>
+                    <circle cx="50" cy="56" r="11" fill="#1d3441"/>
+                    <circle cx="50" cy="56" r="5" fill="#f2b632"/>
+                </svg>
+            </div>
+        </section>
+
+        <section class="controls">
+            <h2>Robot is <span id="state">offline</span></h2>
+            <div class="buttons">
+                <button class="command" data-command="SCAN">START SCAN</button>
+                <button class="command" data-command="CLEAN">CLEAN NOW</button>
+                <button class="command" data-command="HOME">GO HOME</button>
+                <button class="stop" data-command="STOP">STOP</button>
+            </div>
+            <p id="message" class="message" role="status"></p>
+        </section>
+
+    </div>
+    <div class="column">
+
+        <section class="panel">
+            <div class="row">
+                <label for="autoMode"><b>Auto mode</b></label>
+                <input type="checkbox" id="autoMode" class="switch">
+            </div>
+            <p id="autoText" class="small"></p>
+
+            <div class="row threshold-row">
+                <label for="threshold"><b>Alert threshold</b></label>
+                <output id="thresholdValue" for="threshold">50</output>
+            </div>
+            <input type="range" id="threshold" min="10" max="90" value="50">
+            <p class="small">Cleaning starts after 3 high readings in a row.</p>
+        </section>
+
+        <section class="panel">
+            <div class="row">
+                <h2>Dust index over time</h2>
+                <span id="pointText" class="small">Last 2 hours</span>
+            </div>
+            <div id="graph" class="graph"></div>
+        </section>
+
+    </div>
+</main>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
