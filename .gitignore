@@ -5,3 +5,7 @@ venv/
 .vscode/
 dust_hunter.db
 robot/dust_hunter/robot_config.h
+android/.gradle/
+android/local.properties
+android/**/build/
+android/.idea/

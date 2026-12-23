@@ -52,6 +52,17 @@ To download the simulator build, open the repository's **Actions** tab, select t
 
 For local development on a Mac, install XcodeGen (`brew install xcodegen`), run `cd ios` and `xcodegen generate`, then open `DustHunter.xcodeproj` in Xcode. Select an iPhone simulator and run the `DustHunter` scheme. Enter the API server URL and dashboard credentials. For local robot control, the iPhone and server must share Wi-Fi; iOS asks permission for local network access.
 
+## Android APK
+
+The Android app is in `android/`. GitHub Actions builds a debug APK on pushes to `main`.
+
+1. Open the repository's **Actions** tab and select the latest **Android APK** run.
+2. Download the `DustHunter-Android-debug` artifact and extract it.
+3. Transfer `app-debug.apk` to the Android phone and install it. Android may ask you to allow installs from that source. This debug APK is for testing, not Play Store distribution.
+4. Open Dust Hunter and enter the server URL, dashboard username, and password. For local server URLs, the phone and server must be on the same trusted Wi-Fi network. Credentials stay in memory and must be entered again after restarting the app.
+
+The app permits HTTP for local-network servers. Use HTTPS rather than plain HTTP when connecting over the public internet.
+
 ## Folders (MVC)
 
 | Part | Folder | Work |
